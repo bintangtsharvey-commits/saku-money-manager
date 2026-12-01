@@ -1,5 +1,5 @@
 'use strict';
-const CACHE='saku-shell-v2.0.0';
+const CACHE='saku-shell-v2.0.1';
 const ASSETS=['./','./index.html','./style.css','./icons.js','./core.js','./app.js','./pwa.js','./manifest.webmanifest','./app-192.png','./app-512.png','./app-maskable.png','./apple-touch-icon.png','./home.png','./transactions.png','./report.png','./budget.png','./expense.png','./income.png','./export.png','./backup.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS))));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(key=>key.startsWith('saku-shell-')&&key!==CACHE).map(key=>caches.delete(key)));await self.clients.claim()})()));
