@@ -1,0 +1,7 @@
+'use strict';
+const CACHE='saku-shell-v2.0.0';
+const ASSETS=['./','./index.html','./style.css','./icons.js','./core.js','./app.js','./pwa.js','./manifest.webmanifest','./app-192.png','./app-512.png','./app-maskable.png','./apple-touch-icon.png','./home.png','./transactions.png','./report.png','./budget.png','./expense.png','./income.png','./export.png','./backup.png'];
+self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS))));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(key=>key.startsWith('saku-shell-')&&key!==CACHE).map(key=>caches.delete(key)));await self.clients.claim()})()));
+self.addEventListener('message',event=>{if(event.data?.type==='SKIP_WAITING')self.skipWaiting()});
+self.addEventListener('fetch',event=>{const req=event.request,url=new URL(req.url),base=new URL(self.registration.scope);if(req.method!=='GET'||url.origin!==base.origin||!url.pathname.startsWith(base.pathname))return;event.respondWith((async()=>{const cache=await caches.open(CACHE);if(req.mode==='navigate'){const shell=await cache.match('./index.html');if(shell)return shell;try{return await fetch(req)}catch{return new Response('Saku belum siap offline. Buka sekali saat online.',{status:503,headers:{'Content-Type':'text/plain;charset=utf-8'}})}}const cached=await cache.match(req,{ignoreSearch:true});if(cached)return cached;return fetch(req)})())});

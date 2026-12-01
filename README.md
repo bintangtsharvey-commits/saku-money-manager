@@ -1,7 +1,18 @@
-# Saku — Money Manager
+# Saku — Money Manager PWA
 
-Aplikasi pencatat keuangan berbahasa Indonesia, responsif untuk mobile. Buka index.html melalui server HTTP atau GitHub Pages. Tanpa dependensi build.
+Aplikasi keuangan mobile berbahasa Indonesia. Buka https://bintangtsharvey-commits.github.io/saku-money-manager/.
 
-Fitur: transaksi pemasukan/pengeluaran, saldo, filter bulan, pencarian, penghapusan dengan konfirmasi, anggaran bulanan, laporan kategori, ekspor JSON, serta data contoh opsional. Data hanya disimpan di localStorage browser; tidak tersinkron antarperangkat. Menghapus data browser menghapus catatan. Ekspor JSON untuk menyimpan salinan. Tidak terhubung ke bank dan bukan aplikasi resmi BRI.
+Fitur: pemasukan/pengeluaran, edit transaksi, pencarian dan filter bulan/jenis, anggaran bulanan, laporan kategori, sembunyikan nominal, ekspor dan pemulihan cadangan JSON. Penyimpanan memakai kunci saku-v1 yang sama agar data versi sebelumnya tetap tersedia.
 
-GitHub Pages: unggah index.html, style.css, app.js dan .nojekyll ke root repository; buka Settings > Pages, pilih Deploy from a branch, main / (root), lalu Save.
+## PWA
+- Manifest standalone dengan ikon 192, 512, maskable, Apple touch icon, dan shortcut.
+- Service worker menyimpan halaman, kode, dan semua ikon untuk penggunaan offline setelah pemuatan pertama berhasil.
+- Pembaruan versi ditawarkan melalui banner. Catatan pengguna disimpan terpisah dari cache aplikasi.
+- Pasang melalui tombol Pasang app pada browser yang mendukung; Safari iOS melalui Bagikan > Tambahkan ke Layar Utama.
+- Seluruh data tetap lokal di browser/perangkat; tidak ada akun, cloud sync, atau koneksi rekening bank. Menghapus data browser dapat menghapus catatan. Ekspor cadangan secara berkala.
+
+## Pengembangan
+Tanpa dependensi build. Sajikan direktori ini melalui localhost atau HTTPS. GitHub Pages menggunakan main / root. Ketika memperbarui file aplikasi, naikkan nama CACHE di sw.js agar pengguna lama menerima versi baru. Tidak menggunakan library, font, atau aset eksternal saat runtime.
+
+## Visual
+Ikon aplikasi dan delapan ikon utama dibuat dengan ImageGen bawaan. Kontrol kecil dan ikon kategori menggunakan SVG buatan lokal agar jelas pada ukuran kecil. Ikon PNG dioptimalkan untuk penggunaan mobile.
